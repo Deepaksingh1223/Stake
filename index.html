@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Stake Aster — Decentralized Trading & Digital Asset Ecosystem</title>
+    <meta name="description" content="Stake Aster is a decentralized ecosystem for trading, staking, and governance across digital assets — built on transparent, audited smart contracts." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="assets/style.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="assets/fav.png">
+    <!-- Icon sprite -->
+    <svg style="display:none">
+        <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v18h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M7 15l4-5 3 3 5-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M3 18l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2l8 3.5v6c0 5-3.4 8.7-8 10.5-4.6-1.8-8-5.5-8-10.5v-6L12 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /><path d="M15.5 5.2a3.2 3.2 0 010 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /><path d="M17.5 14c2.6.5 4 2.4 4 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+        <symbol id="icon-vote" viewBox="0 0 24 24"><path d="M12 2l2.2 5.2L20 8l-4.5 4 1.3 6-4.8-3.2L7.2 18l1.3-6L4 8l5.8-.8L12 2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></symbol>
+        <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h13a2 2 0 012 2v3H5a2 2 0 01-2-2V7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M3 8v10a2 2 0 002 2h14a2 2 0 002-2v-7a2 2 0 00-2-2H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle cx="16" cy="14" r="1.4" fill="currentColor" stroke="none" /></symbol>
+        <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M8 10.5V7a4 4 0 018 0v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M3 12h18M12 3a14 14 0 010 18 14 14 0 010-18z" fill="none" stroke="currentColor" stroke-width="1.6" /></symbol>
+        <symbol id="icon-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+        <symbol id="icon-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M3.5 13h17M12 9v12" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 9c-2 0-3.4-1.2-3.4-2.8S9.6 3 11 3.6c1.4.6 1.4 2.7 1 5.4M12 9c2 0 3.4-1.2 3.4-2.8S14.4 3 13 3.6c-1.4.6-1.4 2.7-1 5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+        <symbol id="icon-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M4.5 10v9M9 10v9M15 10v9M19.5 10v9M2.5 21h19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="icon-card" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M2.5 10h19" stroke="currentColor" stroke-width="1.6" /></symbol>
+        <symbol id="icon-discord" viewBox="0 0 24 24"><path d="M8 9.5c2.6-1 5.4-1 8 0M8 15c2.6 1 5.4 1 8 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /><rect x="3" y="6" width="18" height="12.5" rx="5" fill="none" stroke="currentColor" stroke-width="1.5" /><circle cx="9" cy="12.2" r="1.1" fill="currentColor" stroke="none" /><circle cx="15" cy="12.2" r="1.1" fill="currentColor" stroke="none" /></symbol>
+        <symbol id="icon-telegram" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M6.5 12l11-4.3-2 10.6-3.4-2.6-2 2-.5-3.4-3.1-2.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /></symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10.5 9.5l5 2.5-5 2.5v-5z" fill="currentColor" stroke="none" /></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    </svg>
+
+
+</head>
+<body>
+    
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <img src="assets/logo.png" class="img-fluid" />
+            </a>
+            <div class="nav-links">
+                <a href="#ecosystem">Ecosystem</a>
+                <a href="#trading">Trading</a>
+                <a href="#roadmap">Roadmap</a>
+                <a href="#airdrop">Airdrop</a>
+                <a href="#faq">FAQ</a>
+                <a href="#community">Community</a>
+            </div>
+            <div class="nav-actions">
+                <div class="wallet-btn" id="walletBtn">
+                    <button class="btn btn-ghost btn-sm" id="walletToggle">
+                        <span class="wallet-dot" id="walletDot"></span>
+                        <svg><use href="#icon-wallet" /></svg>
+                        <span id="walletLabel">Connect Wallet</span>
+                    </button>
+                    <div class="wallet-panel" id="walletPanel">
+                        <div class="wallet-option" data-wallet="MetaMask"><span class="wallet-icon" style="background:#f6851b1a;color:#f6851b;">M</span>MetaMask</div>
+                        <div class="wallet-option" data-wallet="WalletConnect"><span class="wallet-icon" style="background:#3b99fc1a;color:#3b99fc;">W</span>WalletConnect</div>
+                        <div class="wallet-option" data-wallet="Coinbase Wallet"><span class="wallet-icon" style="background:#0052ff1a;color:#0052ff;">C</span>Coinbase Wallet</div>
+                        <div class="wallet-option" data-wallet="Trust Wallet"><span class="wallet-icon" style="background:#3375bb1a;color:#3375bb;">T</span>Trust Wallet</div>
+                    </div>
+                </div>
+                <button class="nav-toggle" id="navToggle" aria-label="Open menu"><svg><use href="#icon-menu" /></svg></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-top">
+            <a href="#" class="logo">
+                <img src="assets/logo.png" class="img-fluid" />
+            </a>
+            <button class="nav-toggle" id="navClose" aria-label="Close menu"><svg><use href="#icon-close" /></svg></button>
+        </div>
+        <a href="#ecosystem" class="mm-link">Ecosystem</a>
+        <a href="#trading" class="mm-link">Trading</a>
+        <a href="#roadmap" class="mm-link">Roadmap</a>
+        <a href="#airdrop" class="mm-link">Airdrop</a>
+        <a href="#faq" class="mm-link">FAQ</a>
+        <a href="#community" class="mm-link">Community</a>
+        <button class="btn btn-primary" id="mmWalletBtn">Connect Wallet</button>
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <div class="eyebrow">Decentralized Ecosystem</div>
+                <h1>The Future of Decentralized Trading &amp; <span class="accent">Digital Asset Ecosystem</span></h1>
+                <div class="lede"><span>Trade.</span><span>Stake.</span><span>Govern.</span><span>Build, together.</span></div>
+                <div class="hero-cta">
+                    <a href="#ecosystem" class="btn btn-primary">Explore Ecosystem <svg><use href="#icon-arrow" /></svg></a>
+                    <a href="#" class="btn btn-ghost">Read Whitepaper</a>
+                </div>
+                <div class="hero-badges">
+                    <div class="mini-badge"><svg><use href="#icon-shield" /></svg>Audited Smart Contracts</div>
+                    <div class="mini-badge"><svg><use href="#icon-lock" /></svg>Non-Custodial</div>
+                    <div class="mini-badge"><svg><use href="#icon-code" /></svg>Open Source</div>
+                </div>
+            </div>
+            <div class="orbit-wrap" data-reveal>
+                <div class="orbit-ring r2"></div>
+                <div class="orbit-ring r1"></div>
+                <div class="orbit-core"></div>
+                <div class="orbit-spin">
+                    <div class="orbit-node n1"><svg><use href="#icon-chart" /></svg>Trading</div>
+                    <div class="orbit-node n2"><svg><use href="#icon-layers" /></svg>Staking</div>
+                    <div class="orbit-node n3"><svg><use href="#icon-vote" /></svg>Governance</div>
+                    <div class="orbit-node n4"><svg><use href="#icon-wallet" /></svg>Wallet</div>
+                </div>
+                <div class="orbit-spin reverse">
+                    <div class="orbit-node n5" style="top:16%;right:6%;"><svg><use href="#icon-zap" /></svg>Rewards</div>
+                    <div class="orbit-node n6" style="bottom:16%;left:6%;"><svg><use href="#icon-users" /></svg>Community</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TRUST STRIP ================= -->
+    <section class="trust-strip">
+        <div class="container">
+            <div class="trust-row" data-reveal>
+                <div class="trust-badge"><svg><use href="#icon-shield" /></svg>Independently Audited Contracts</div>
+                <div class="trust-badge"><svg><use href="#icon-lock" /></svg>Non-Custodial Architecture</div>
+                <div class="trust-badge"><svg><use href="#icon-code" /></svg>Open-Source Codebase</div>
+                <div class="trust-badge"><svg><use href="#icon-globe" /></svg>Multi-Chain Ready</div>
+            </div>
+            <div class="stats-row">
+                <div data-reveal><div class="stat-num" data-count="42000">0</div><div class="stat-label">Community Members</div></div>
+                <div data-reveal data-reveal-delay="1"><div class="stat-num" data-count="118">0</div><div class="stat-label">Countries Reached</div></div>
+                <div data-reveal data-reveal-delay="2"><div class="stat-num" data-count="6">0</div><div class="stat-label">Assets Under Ecosystem</div></div>
+                <div data-reveal data-reveal-delay="3"><div class="stat-num" data-count="99" data-suffix=".9%">0</div><div class="stat-label">Network Uptime</div></div>
+            </div>
+            <p class="stats-note">Illustrative figures for design purposes — replace with verified, real-time metrics before launch.</p>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+        <div class="container about-grid">
+            <div class="about-copy" data-reveal>
+                <div class="eyebrow">About Stake Aster</div>
+                <h2>Infrastructure for an <span class="accent">open financial system</span></h2>
+                <p>Stake Aster is built as connective tissue between digital assets and the people who use them — a single, coherent ecosystem instead of a patchwork of disconnected tools. Every component is designed to be inspected, verified, and governed by the community it serves.</p>
+                <div class="highlight-list">
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><svg><use href="#icon-shield" /></svg></div>
+                        <div><h4>Secure Smart Contracts</h4><p>Core contracts are built with formal review practices and published for independent audit.</p></div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><svg><use href="#icon-zap" /></svg></div>
+                        <div><h4>Fast Transactions</h4><p>Built on high-throughput infrastructure so activity settles quickly, without unnecessary friction.</p></div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><svg><use href="#icon-users" /></svg></div>
+                        <div><h4>Community Driven</h4><p>Direction is shaped by the people holding and using the ecosystem, not a closed team alone.</p></div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon"><svg><use href="#icon-globe" /></svg></div>
+                        <div><h4>Global Access</h4><p>Designed to work the same way for a builder in Lagos, Lucknow, or Lisbon.</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual" data-reveal data-reveal-delay="2">
+                <div class="about-ring">
+                    <div class="orbit-ring r2"></div>
+                    <div class="orbit-core" style="width:90px;height:90px;"></div>
+                    <div class="orbit-spin reverse">
+                        <div class="orbit-node n1"><svg><use href="#icon-shield" /></svg>Audited</div>
+                        <div class="orbit-node n3"><svg><use href="#icon-globe" /></svg>Global</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ECOSYSTEM ================= -->
+    <section class="section" id="ecosystem">
+        <div class="container">
+            <div class="section-head center" data-reveal>
+                <div class="eyebrow" style="margin-inline:auto;">The Ecosystem</div>
+                <h2>Six pillars, <span class="accent">one network</span></h2>
+                <p>Every part of Stake Aster is designed to work as one connected system — trade, participate, and govern from a single account.</p>
+            </div>
+            <div class="eco-grid">
+                <div class="eco-card" data-reveal data-tilt>
+                    <div class="eco-icon"><svg><use href="#icon-chart" /></svg></div>
+                    <h3>Trading</h3>
+                    <p>A fast, intuitive interface for accessing spot markets across major digital assets — built for first-time users and professionals alike.</p>
+                </div>
+                <div class="eco-card" data-reveal data-reveal-delay="1" data-tilt>
+                    <div class="eco-icon"><svg><use href="#icon-layers" /></svg></div>
+                    <h3>Staking</h3>
+                    <p>Put assets to work through non-custodial staking positions secured by audited, publicly verifiable smart contracts.</p>
+                </div>
+                <div class="eco-card" data-reveal data-reveal-delay="2" data-tilt>
+                    <div class="eco-icon"><svg><use href="#icon-zap" /></svg></div>
+                    <h3>Rewards</h3>
+                    <p>Ecosystem activity is tracked transparently on-chain, with every distribution rule published and auditable — no black boxes.</p>
+                </div>
+                <div class="eco-card" data-reveal data-tilt>
+                    <div class="eco-icon"><svg><use href="#icon-vote" /></svg></div>
+                    <h3>Governance</h3>
+                    <p>Vote on proposals that shape protocol parameters, treasury use, and the ecosystem's roadmap.</p>
+                </div>
+                <div class="eco-card" data-reveal data-reveal-delay="1" data-tilt>
+                    <div class="eco-icon"><svg><use href="#icon-users" /></svg></div>
+                    <h3>Community</h3>
+                    <p>A global network of builders, traders, and long-term holders coordinating in the open.</p>
+                </div>
+                <div class="eco-card" data-reveal data-reveal-delay="2" data-tilt>
+                    <div class="eco-icon"><svg><use href="#icon-wallet" /></svg></div>
+                    <h3>Wallet</h3>
+                    <p>Self-custody built into the experience — your keys and your assets stay yours, always.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TRADING DASHBOARD ================= -->
+    <section class="section" id="trading">
+        <div class="container">
+            <div class="section-head" data-reveal>
+                <div class="eyebrow">Multi-Asset Trading</div>
+                <h2>One dashboard, <span class="accent">every market</span></h2>
+                <p>Preview how Stake Aster brings crypto, forex, equities, commodities and prediction markets into a single professional-grade interface.</p>
+            </div>
+            <div class="dash" data-reveal>
+                <div class="dash-tabs" id="dashTabs">
+                    <button class="dash-tab active" data-tab="crypto">Crypto</button>
+                    <button class="dash-tab" data-tab="forex">Forex</button>
+                    <button class="dash-tab" data-tab="stocks">Stocks</button>
+                    <button class="dash-tab" data-tab="commodities">Commodities</button>
+                    <button class="dash-tab" data-tab="prediction">Prediction Markets</button>
+                </div>
+                <div class="dash-body">
+                    <div class="dash-chart">
+                        <div class="dash-chart-head">
+                            <div>
+                                <div class="pair" id="dashPair">BTC / USDT</div>
+                            </div>
+                            <div class="price" id="dashPrice">$67,240.50</div>
+                            <div class="delta up" id="dashDelta">+2.34%</div>
+                        </div>
+                        <svg viewBox="0 0 600 220" preserveAspectRatio="none" id="chartSvg">
+                            <defs>
+                                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#2E8BFF" stop-opacity=".35" />
+                                    <stop offset="100%" stop-color="#2E8BFF" stop-opacity="0" />
+                                </linearGradient>
+                            </defs>
+                            <path id="chartArea" fill="url(#chartFill)" stroke="none" />
+                            <path id="chartLine" fill="none" stroke="#2E8BFF" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="dash-side">
+                        <div class="side-block">
+                            <h4>Order Book (Illustrative)</h4>
+                            <div id="bookRows"></div>
+                        </div>
+                        <div class="side-block">
+                            <h4>Preview Order</h4>
+                            <div class="trade-toggle">
+                                <button class="buy active" id="buyToggle">Buy</button>
+                                <button class="sell" id="sellToggle">Sell</button>
+                            </div>
+                            <button class="btn btn-primary btn-block" id="dashCta">Open Full Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ROADMAP ================= -->
+    <section class="section" id="roadmap">
+        <div class="container">
+            <div class="section-head" data-reveal>
+                <div class="eyebrow">Roadmap</div>
+                <h2>Built in the <span class="accent">open</span>, phase by phase</h2>
+                <p>A transparent, sequential build order — each phase ships before the next begins.</p>
+            </div>
+            <div class="roadmap-track" data-reveal>
+                <div class="road-card"> 
+                    <h3>Phase 01 — Foundation</h3>
+                    <ul>
+                        <li><svg><use href="#icon-check" /></svg>Core protocol architecture finalized</li>
+                        <li><svg><use href="#icon-check" /></svg>Independent smart contract audit</li>
+                        <li><svg><use href="#icon-check" /></svg>Initial community formed</li>
+                    </ul>
+                </div>
+                <div class="road-card">
+                    <div class="road-status progress">In Progress</div>
+                    <h3>Phase 02 — Ecosystem Expansion</h3>
+                    <ul>
+                        <li><svg><use href="#icon-chevron" /></svg>Multi-asset trading interface</li>
+                        <li><svg><use href="#icon-chevron" /></svg>Governance module live</li>
+                        <li><svg><use href="#icon-chevron" /></svg>Mobile app private beta</li>
+                    </ul>
+                </div>
+                <div class="road-card">
+                    <div class="road-status upcoming">Upcoming</div>
+                    <h3>Phase 03 — Network Growth</h3>
+                    <ul>
+                        <li><svg><use href="#icon-chevron" /></svg>Cross-chain bridge integrations</li>
+                        <li><svg><use href="#icon-chevron" /></svg>Developer grants program</li>
+                        <li><svg><use href="#icon-chevron" /></svg>Second-party security audit</li>
+                    </ul>
+                </div>
+                <div class="road-card">
+                    <div class="road-status future">Future</div>
+                    <h3>Phase 04 — Global Scale</h3>
+                    <ul>
+                        <li><svg><use href="#icon-chevron" /></svg>Full governance decentralization</li>
+                        <li><svg><use href="#icon-chevron" /></svg>Expanded regulatory engagement</li>
+                        <li><svg><use href="#icon-chevron" /></svg>Global liquidity partnerships</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= AIRDROP ================= -->
+    <section class="section" id="airdrop">
+        <div class="container airdrop-grid">
+            <div data-reveal>
+                <div class="eyebrow">Community Airdrop</div>
+                <h2>Recognizing <span class="accent">early participation</span></h2>
+                <p class="gray" style="max-width:480px;">A portion of the ecosystem's token supply is set aside to recognize genuine early participants — not deposits, not referrals, just real engagement.</p>
+                <div class="airdrop-steps">
+                    <div class="airdrop-step">
+                        <div class="step-num">01</div>
+                        <div><h4>Connect Wallet</h4><p>Link a supported wallet to your Stake Aster profile.</p></div>
+                    </div>
+                    <div class="airdrop-step">
+                        <div class="step-num">02</div>
+                        <div><h4>Complete On-Chain Tasks</h4><p>Engage with published ecosystem activities during the eligibility window.</p></div>
+                    </div>
+                    <div class="airdrop-step">
+                        <div class="step-num">03</div>
+                        <div><h4>Verify Eligibility</h4><p>Snapshot criteria are published in advance — check your status any time.</p></div>
+                    </div>
+                    <div class="airdrop-step">
+                        <div class="step-num">04</div>
+                        <div><h4>Claim Your Allocation</h4><p>Eligible wallets can claim directly, with no deposit required.</p></div>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary">Check Eligibility <svg><use href="#icon-arrow" /></svg></a>
+            </div>
+            <div class="airdrop-visual" data-reveal data-reveal-delay="2">
+                <div class="glyph"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= DEPOSIT & WITHDRAWAL ================= -->
+    <section class="section" id="deposit">
+        <div class="container">
+            <div class="section-head center" data-reveal>
+                <div class="eyebrow" style="margin-inline:auto;">Deposit &amp; Withdrawal</div>
+                <h2>Move funds <span class="accent">on your terms</span></h2>
+                <p>Straightforward paths in and out of the ecosystem, with security controls visible at every step.</p>
+            </div>
+            <div class="dw-grid">
+                <div class="dw-card" data-reveal>
+                    <h3>Deposit</h3>
+                    <div class="dw-method"><div class="dw-method-left"><svg><use href="#icon-bank" /></svg>Bank Transfer</div><div class="dw-method-time">1–3 business days</div></div>
+                    <div class="dw-method"><div class="dw-method-left"><svg><use href="#icon-card" /></svg>Debit / Credit Card</div><div class="dw-method-time">Near-instant</div></div>
+                    <div class="dw-method"><div class="dw-method-left"><svg><use href="#icon-wallet" /></svg>Crypto Transfer</div><div class="dw-method-time">Network-dependent</div></div>
+                </div>
+                <div class="dw-card" data-reveal data-reveal-delay="1">
+                    <h3>Withdraw</h3>
+                    <div class="dw-method"><div class="dw-method-left"><svg><use href="#icon-bank" /></svg>Bank Transfer</div><div class="dw-method-time">1–3 business days</div></div>
+                    <div class="dw-method"><div class="dw-method-left"><svg><use href="#icon-wallet" /></svg>Crypto Transfer</div><div class="dw-method-time">Network-dependent</div></div>
+                    <div class="dw-method"><div class="dw-method-left"><svg><use href="#icon-shield" /></svg>Whitelisted Addresses</div><div class="dw-method-time">Recommended</div></div>
+                </div>
+            </div>
+            <div class="security-grid">
+                <div class="security-list" data-reveal>
+                    <div class="security-item"><svg><use href="#icon-lock" /></svg><div><h4>Two-Factor Authentication</h4><p>Required for all withdrawal requests, no exceptions.</p></div></div>
+                    <div class="security-item"><svg><use href="#icon-shield" /></svg><div><h4>Reserve Custody Controls</h4><p>The large majority of assets are held in cold storage at all times.</p></div></div>
+                    <div class="security-item"><svg><use href="#icon-code" /></svg><div><h4>Regular Independent Audits</h4><p>Smart contracts and custody processes are reviewed on an ongoing basis.</p></div></div>
+                    <div class="security-item"><svg><use href="#icon-users" /></svg><div><h4>Address Whitelisting</h4><p>Lock withdrawals to pre-approved addresses for extra protection.</p></div></div>
+                </div>
+                <div class="donut-wrap" data-reveal data-reveal-delay="1">
+                    <div class="donut">
+                        <div class="donut-center"><span>90/10</span><small>illustrative split</small></div>
+                    </div>
+                    <div class="donut-legend">
+                        <span><i class="legend-dot" style="background:var(--blue);"></i>Cold Storage</span>
+                        <span><i class="legend-dot" style="background:var(--gold);"></i>Hot Wallet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-head center" data-reveal>
+                <div class="eyebrow" style="margin-inline:auto;">FAQ</div>
+                <h2>Common <span class="accent">questions</span></h2>
+            </div>
+            <div class="faq-list" data-reveal>
+                <div class="faq-item">
+                    <button class="faq-q">What is Stake Aster?<svg><use href="#icon-chevron" /></svg></button>
+                    <div class="faq-a"><p>Stake Aster is a decentralized ecosystem bringing together trading, staking, governance, and a self-custody wallet into one connected experience.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Is Stake Aster secure?<svg><use href="#icon-chevron" /></svg></button>
+                    <div class="faq-a"><p>Core smart contracts undergo independent audits and the codebase is published openly so anyone can verify how the protocol works.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Which blockchains are supported?<svg><use href="#icon-chevron" /></svg></button>
+                    <div class="faq-a"><p>The ecosystem is designed to be multi-chain from the ground up, with support expanding as the roadmap progresses. Specific chain integrations are published as they go live.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">How do I get started?<svg><use href="#icon-chevron" /></svg></button>
+                    <div class="faq-a"><p>Connect a supported wallet from the navigation bar, explore the ecosystem sections, and follow the airdrop steps if you'd like to check early-participant eligibility.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">What are the fees?<svg><use href="#icon-chevron" /></svg></button>
+                    <div class="faq-a"><p>Trading and network fees vary by asset and chain and are always shown before you confirm any action — never hidden or bundled.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Is there customer support?<svg><use href="#icon-chevron" /></svg></button>
+                    <div class="faq-a"><p>Yes — through our community channels and a dedicated support desk linked in the footer.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= COMMUNITY ================= -->
+    <section class="section" id="community">
+        <div class="container">
+            <div class="section-head center" data-reveal>
+                <div class="eyebrow" style="margin-inline:auto;">Community</div>
+                <h2>Join the <span class="accent">conversation</span></h2>
+                <p>Real discussion, product updates, and direct access to the people building Stake Aster.</p>
+            </div>
+            <div class="community-grid">
+                <a href="#" class="community-card" data-reveal><svg><use href="#icon-discord" /></svg><h4>Discord</h4><p>Live community chat</p></a>
+                <a href="#" class="community-card" data-reveal data-reveal-delay="1"><svg><use href="#icon-telegram" /></svg><h4>Telegram</h4><p>Announcements &amp; updates</p></a>
+                <a href="#" class="community-card" data-reveal data-reveal-delay="2"><svg><use href="#icon-x" /></svg><h4>X (Twitter)</h4><p>News &amp; ecosystem highlights</p></a>
+                <a href="#" class="community-card" data-reveal data-reveal-delay="3"><svg><use href="#icon-youtube" /></svg><h4>YouTube</h4><p>Deep dives &amp; walkthroughs</p></a>
+            </div>
+            <form class="newsletter" data-reveal id="newsletterForm">
+                <h3>Get product updates</h3>
+                <div class="newsletter-form">
+                    <label for="newsletterEmail" style="position:absolute;left:-9999px;">Email address</label>
+                    <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+                    <button class="btn btn-primary" type="submit"><svg><use href="#icon-mail" /></svg>Subscribe</button>
+                </div>
+                <div class="newsletter-msg" id="newsletterMsg"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="final-cta">
+        <div class="container">
+            <h2 data-reveal>Build with confidence in <span class="accent">decentralized finance</span></h2>
+            <p data-reveal data-reveal-delay="1">Join a transparent, audited ecosystem designed around the people who use it — not around promises.</p>
+            <div class="final-cta-actions" data-reveal data-reveal-delay="2">
+                <a href="#community" class="btn btn-primary">Join the Community <svg><use href="#icon-arrow" /></svg></a>
+                <a href="#" class="btn btn-ghost">Read the Whitepaper</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <img src="assets/logo.png" />
+                    </a>
+                    <p>A decentralized ecosystem for trading, staking, and governing digital assets — built in the open.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Discord"><svg><use href="#icon-discord" /></svg></a>
+                        <a href="#" aria-label="Telegram"><svg><use href="#icon-telegram" /></svg></a>
+                        <a href="#" aria-label="X (Twitter)"><svg><use href="#icon-x" /></svg></a>
+                        <a href="#" aria-label="YouTube"><svg><use href="#icon-youtube" /></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>Product</h5>
+                    <ul>
+                        <li><a href="#ecosystem">Ecosystem</a></li>
+                        <li><a href="#trading">Trading</a></li>
+                        <li><a href="#roadmap">Roadmap</a></li>
+                        <li><a href="#airdrop">Airdrop</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#">Whitepaper</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Brand Assets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Community</h5>
+                    <ul>
+                        <li><a href="#community">Discord</a></li>
+                        <li><a href="#community">Telegram</a></li>
+                        <li><a href="#community">X (Twitter)</a></li>
+                        <li><a href="#community">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="disclaimer">Digital assets are volatile and involve significant risk, including potential loss of principal. Nothing on this site is financial, investment, or legal advice, and no return or outcome is guaranteed. Review the whitepaper and applicable regulations in your jurisdiction, and consult an independent advisor before participating.</p>
+            <div class="footer-bottom">
+                <p>© 2026 Stake Aster. All rights reserved.</p>
+                <p>Template preview — figures and copy for design purposes only.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/script.js"></script>
+   
+</body>
+</html>
